@@ -56,6 +56,7 @@
   --shadow: 0 12px 45px #3d2c151c, 0 2px 6px #3d2c150d;
   --ease: 180ms cubic-bezier(.2,.75,.25,1);
   --header: 86px;
+  --credit-height: 40px;
   color-scheme: light;
   font-family: 'DM Sans',sans-serif;
   font-size: 100%;
@@ -117,7 +118,10 @@ h3 {font-weight: 550; letter-spacing: -.02em; line-height: 1.28}
 .goal-pop > button {justify-content:flex-start; gap:8px; color:var(--accent)}
 .goal-pop > p {padding:8px 12px 9px; color:var(--soft); font-size:.87rem}
 
-.workspace {display:grid; grid-template-columns: minmax(0, 492px) minmax(0, 575px); align-items:center; justify-content:space-between; gap:5%; margin:auto; max-width:1320px; padding: 26px max(5%,38px) 32px; min-height:calc(100svh - var(--header) - 1px)}
+.calendar-credit {min-height:var(--credit-height); padding:9px 5%; border-bottom:1px solid #ecddc8; background:#fbefdd; color:#58422e; font-size:.9375rem; line-height:1.4; text-align:center; text-wrap:balance}
+.calendar-credit a {color:var(--accent-dark); font-weight:650; text-underline-offset:3px; text-decoration-thickness:1px}
+.calendar-credit a:hover {color:var(--ink)}
+.workspace {display:grid; grid-template-columns: minmax(0, 492px) minmax(0, 575px); align-items:center; justify-content:space-between; gap:5%; margin:auto; max-width:1320px; padding: 26px max(5%,38px) 32px; min-height:calc(100svh - var(--header) - var(--credit-height) - 1px)}
 .desk {width:100%; margin:auto; max-width: 500px; scroll-margin-top: 24px; padding: 15px 0}
 .goal-bar {justify-content:space-between; gap: 8px}
 .switch-goal,.new-goal {font-size:.95rem; font-weight:600; gap:8px; min-height:40px}
@@ -176,7 +180,7 @@ h1[data-long="true"] {font-size:2.55rem}
 .poster {position:relative; display:flex; align-items:center; justify-content:center; min-width:0; align-self:stretch}
 .poster-tools {position:absolute; top:5px; right:0; gap:2px; z-index:1}
 .poster-tools .icon {color:var(--soft)}
-.hourglass {position:relative; flex:none; container-type:inline-size; width:min(100%, max(451px, calc((100svh - var(--header) - 54px) * .6667))); max-width:575px; aspect-ratio:2/3; margin:auto; isolation:isolate; user-select:none}
+.hourglass {position:relative; flex:none; container-type:inline-size; width:min(100%, max(451px, calc((100svh - var(--header) - var(--credit-height) - 59px) * .6667))); max-width:575px; aspect-ratio:2/3; margin:auto; isolation:isolate; user-select:none}
 .chain-map {width:100%;height:100%; display:block}
 .draw-arc {transition:stroke-dasharray 360ms cubic-bezier(.22,.7,.23,1)}
 .ring-label {font-family: 'DM Sans',sans-serif; font-size:14px; font-weight:600; fill:#756b57; font-variant-numeric:tabular-nums; letter-spacing:-.025em}
@@ -238,10 +242,8 @@ fieldset {border:0; min-width:0}
 .guide h3 {font-size:1.08rem; font-weight:580; margin-bottom:5px}
 .guide p,.account-details p {font-size:1rem}
 .source-link {color:var(--accent); font-size:.93rem; font-weight:550}
-.calendar-credit,.guide-credit {border-top:1px solid var(--rule); padding-top:14px; color:var(--soft); font-size:.875rem; line-height:1.55; text-wrap:pretty}
-.calendar-credit {margin-top:24px}
-.calendar-credit a {color:var(--accent); font-weight:550; text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
-.calendar-credit a:hover,.source-link:hover {color:var(--accent-dark); text-decoration-color:currentColor}
+.guide-credit {border-top:1px solid var(--rule); padding-top:14px; color:var(--soft); font-size:.875rem; line-height:1.55; text-wrap:pretty}
+.source-link:hover {color:var(--accent-dark)}
 .guide-credit p {font-size:.93rem; margin-bottom:8px}
 .account-details h3 {gap:10px; font-size:1.17rem; margin: 0 0 12px}
 .account-details a {margin-top:25px}
@@ -263,7 +265,7 @@ fieldset {border:0; min-width:0}
 @media(max-height:840px) and (min-width:851px) {
   :root {--header:76px}
   .workspace {padding-block: 12px 16px}
-  .hourglass {width:min(100%,max(423px,calc((100svh - 104px)*.6667)))}
+  .hourglass {width:min(100%,max(411px,calc((100svh - var(--credit-height) - 105px)*.6667)))}
   .goal-heading {margin-top:20px}
   .week-card {margin-top:24px; padding-block:20px}
   .legend {margin-top:26px}
@@ -277,7 +279,7 @@ fieldset {border:0; min-width:0}
   .days {margin-top:20px}
   .check-row {margin-top:17px; padding-top:18px}
   .legend-items {margin-top:13px}
-  .hourglass {width:min(100%,max(402px,calc((100svh - 86px)*.6667)))}
+  .hourglass {width:min(100%,max(393px,calc((100svh - var(--credit-height) - 86px)*.6667)))}
   .ring-label {font-size:15.2px}
 }
 @media(min-width:851px) and (max-width:1100px) {
@@ -394,7 +396,7 @@ fieldset {border:0; min-width:0}
   .work-area,.legend {width:100%; max-width:530px}
   .poster {order:1; max-width:530px}
   .legend {order:2; margin-top:0; padding:25px 0 12px; border-top:1px solid var(--rule)}
-  .calendar-credit {order:3; width:100%; max-width:530px; margin-top:-10px; text-align:center; text-wrap:balance}
+  .calendar-credit {font-size:.9rem; padding-block:10px}
   .demo-note {margin-top:13px}
   .large-sheet .zoom-box {margin-inline:-12px}
 }
@@ -403,6 +405,7 @@ fieldset {border:0; min-width:0}
 }
 @page {size:A4 portrait; margin:12mm}
 @media print {
+  .calendar-credit {display:none}
   :root {--paper:white; print-color-adjust:exact; -webkit-print-color-adjust:exact}
   body {min-width:0; overflow:visible!important}
   .bar nav,.desk > :not(.legend),.poster-tools,.ring-hit,.week-tip,.selected-halo,.toast,.sheet,.week-stat {display:none!important}
