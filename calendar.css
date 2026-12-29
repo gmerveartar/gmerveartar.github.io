@@ -169,7 +169,9 @@ h1[data-long="true"] {font-size:2.55rem}
 .order-list li + li {border-top:1px solid var(--rule); border-radius:0}
 .order-list li[data-moved=true] {background:var(--selected); border-radius:12px; border-color:transparent}
 .order-list li[data-moved=true] + li {border-color:transparent}
-.order-name {margin-left:5px; margin-right:auto; overflow-wrap:anywhere; font-weight:650; font-size:.98rem}
+.order-name {margin-left:5px; margin-right:auto; min-width:0; min-height:42px; text-align:left; overflow-wrap:anywhere; font-weight:650; font-size:.98rem; border-radius:5px}
+.order-name svg {color:var(--soft)}
+.order-name:hover span {text-decoration:underline; text-underline-offset:3px}
 .order-list .icon {width:44px; height:44px; border:1px solid var(--rule); background:var(--white); color:var(--ink); scroll-margin-block:8px}
 .order-list .icon[aria-disabled=true] {opacity:.35; cursor:default; background:transparent; transform:none}
 .order-list .icon:focus-visible {outline-offset:0}
@@ -193,7 +195,9 @@ h1[data-long="true"] {font-size:2.55rem}
 .combined-dates [data-today=true],.combined-dates [data-today=true] strong {color:var(--accent); font-weight:750}
 .combined-row {padding:8px 0; scroll-margin-top:63px}
 .combined-row + .combined-row {border-top:1px solid var(--rule)}
-.row-info {display:flex; align-items:center; gap:4px; padding-right:8px}
+.row-info {display:flex; align-items:center; gap:4px; padding-right:2px}
+.row-edit {width:40px; height:40px; scroll-margin-top:74px}
+.row-edit:focus-visible {outline-offset:-2px}
 .row-info .color-button {margin-left:1px}
 .row-info .color-button span {width:24px; height:24px}
 .row-info .color-button svg {width:13px}
