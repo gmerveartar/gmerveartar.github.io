@@ -117,7 +117,10 @@ h3 {font-weight: 550; letter-spacing: -.02em; line-height: 1.28}
 .goal-list span,.account-details h3,.map-sub,.confirm {overflow-wrap:anywhere}
 .goal-list button:has(.goal-dot) {gap:10px; justify-content:flex-start}
 .goal-dot {width:14px; height:14px; flex:none; border-radius:50%; box-shadow:inset 0 0 0 1px #33251530}
-.goal-list button > svg {flex:none; margin-left:auto}
+.goal-list button > svg {flex:none}
+.goal-list button > svg:last-child {margin-left:auto}
+.goal-list button.all-entry {justify-content:flex-start; gap:9px; border-bottom:1px solid var(--rule); border-radius:7px 7px 0 0; padding-bottom:12px; margin-bottom:5px}
+.all-entry svg:first-child {color:var(--accent)}
 .goal-pop > button {justify-content:flex-start; gap:8px; color:var(--accent)}
 .goal-pop > p {padding:8px 12px 9px; color:var(--soft); font-size:.87rem}
 
@@ -131,6 +134,15 @@ h3 {font-weight: 550; letter-spacing: -.02em; line-height: 1.28}
 .switch-goal {border-radius:9px; margin-left:-9px; padding:0 9px}
 .switch-goal svg:first-child {color:var(--accent)}
 .new-goal {background:transparent; padding:0 15px; border-radius: 22px}
+.all-button {margin-right:auto; font-size:.95rem; gap:7px; min-height:40px; padding-inline:10px; color:var(--accent); border-radius:9px}
+.all-button:hover {background:var(--muted)}
+.all-button[hidden] {visibility:hidden}
+.goal-actions {display:flex; align-items:center; flex:none; gap:5px}
+.color-button {height:38px; width:38px; flex:none; border-radius:50%}
+.color-button span {display:grid; place-items:center; width:28px; height:28px; border-radius:50%; box-shadow:inset 0 0 0 1px #291c1524}
+.color-button:hover span {outline:1.5px solid var(--ink); outline-offset:2px}
+.color-button svg {stroke-width:2.1}
+.guide-color-icon {box-sizing:content-box; padding:9px; color:var(--accent)}
 .goal-heading {margin-top: 25px; gap:12px; justify-content:flex-start}
 h1 {font-size:3.58rem; font-weight:540; line-height:1.09; letter-spacing:-.04em; overflow-wrap:anywhere}
 h1[data-long="true"] {font-size:2.55rem}
@@ -145,6 +157,37 @@ h1[data-long="true"] {font-size:2.55rem}
 .week-text > span {font-size:.95rem; color:var(--soft); font-weight:500}
 .week-nav {gap:7px}
 .week-arrow {color:var(--ink); width:34px; height:34px; border:1px solid var(--rule)}
+.overview-caption {color:var(--soft); margin-top:10px; font-size:.95rem; max-width:45ch; text-wrap:pretty}
+.workspace[data-combined=true] .goal-heading {margin-top:16px}
+.workspace[data-combined=true] h1 {font-size:clamp(2.55rem,4vw,3.25rem)}
+.week-card.combined-week {margin-top:21px; padding-block:20px 16px}
+.combined-table {overflow:auto; margin:12px -7px 0; max-height:clamp(310px,46svh,520px); scrollbar-width:thin}
+.combined-dates,.combined-days {display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); align-items:center; text-align:center}
+.combined-dates {position:sticky; top:0; z-index:1; background:var(--white); padding:6px 0 10px; border-bottom:1px solid var(--rule); color:var(--soft); font-size:.825rem; font-weight:500}
+.combined-dates strong {display:block; color:var(--ink); font-size:1.02rem; font-variant-numeric:tabular-nums}
+.combined-dates [data-today=true],.combined-dates [data-today=true] strong {color:var(--accent); font-weight:750}
+.combined-row {padding:8px 0; scroll-margin-top:63px}
+.combined-row + .combined-row {border-top:1px solid var(--rule)}
+.row-info {display:flex; align-items:center; gap:4px; padding-right:8px}
+.row-info .color-button {margin-left:1px}
+.row-info .color-button span {width:24px; height:24px}
+.row-info .color-button svg {width:13px}
+.row-title {min-width:0; text-align:left; font-size:.98rem; font-weight:650; gap:3px; border-radius:4px; min-height:34px}
+.row-title span {overflow-wrap:anywhere}
+.row-title svg {color:var(--soft)}
+.row-title:hover {text-decoration:underline; text-underline-offset:3px}
+.row-count {margin-left:auto; flex:none; font-variant-numeric:tabular-nums; font-size:.9rem; color:var(--soft); display:flex; align-items:center; gap:4px}
+.row-count strong {color:var(--ink)}
+.combined-days button {width:100%; min-height:42px; border-radius:12px; scroll-margin-top:75px}
+.combined-days button span {display:grid; place-items:center; width:min(34px,86%); aspect-ratio:1; border:1px solid #ddd5c6; background:var(--paper); border-radius:50%}
+.combined-days button:disabled:not([aria-pressed=true]) span {background:transparent; border-color:var(--rule)}
+.combined-days button[aria-pressed=true] span {border-color:#0002}
+.combined-days button[aria-current] span {outline:1px solid var(--line); outline-offset:2px}
+.combined-days button:not(:disabled):hover span {outline:1.5px solid var(--ink); outline-offset:2px}
+.combined-summary {display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; border-top:1px solid var(--rule); padding-top:13px; font-size:.9rem; color:var(--soft)}
+.combined-summary strong {color:var(--ink)}
+.combined-summary button {color:var(--accent); min-height:30px}
+.print-key,.key-page {display:none}
 .days {display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); margin: 26px -5px 0; gap:3px}
 .day {flex-direction:column; gap:10px; min-width:0; border-radius:12px; position:relative; padding-bottom:4px}
 .day-name {color:var(--soft); font-weight:500; line-height:1.2; font-size:.875rem}
@@ -197,6 +240,14 @@ h1[data-long="true"] {font-size:2.55rem}
 .ring-hit:focus-visible {outline-offset:3px; outline-width:2px}
 .week-tip {position:absolute; z-index:3; pointer-events:none; background:var(--ink); color:var(--paper); font-size:.82rem; font-weight:500; padding:8px 13px; border-radius:8px; white-space:nowrap; transform:translate(-50%,calc(-100% - 28px))}
 .week-tip.below {transform:translate(-50%,28px)}
+.shared-tip {white-space:normal; width:max-content; max-width:51%; text-wrap:balance; text-align:center}
+.shared-ring .ring-label {font-size:13px; font-weight:650; fill:var(--ink)}
+.shared-ring.full .ring-label {font-weight:850}
+.is-hovered .shared-ring {transform:scale(1.08)}
+.shared-ring .selected-halo {fill:var(--white); stroke:var(--ink); stroke-width:1.8}
+.mark-total {color:var(--soft); font-size:3.25cqw; margin-top:1cqw}
+.summary-colors {display:flex; align-items:center; justify-content:center; gap:.8cqw; margin-top:2.2cqw; font-size:2.5cqw}
+.summary-colors .goal-dot {width:2.8cqw; height:2.8cqw}
 .top-loop,.bottom-loop {position:absolute; left: 50%; transform:translate(-50%,-50%); text-align:center; display:flex; flex-direction:column; align-items:center; pointer-events:none; width:45%; color:var(--ink)}
 .top-loop {top:25.5%}
 .dawn {width: 31cqw; color:var(--goal-stroke,#82532d)}
@@ -208,6 +259,16 @@ h1[data-long="true"] {font-size:2.55rem}
 .intention {font-family:var(--serif); font-style:italic; font-size:4.75cqw; font-weight:480; line-height:1.32; letter-spacing:-.018em; text-wrap: balance; overflow-wrap:anywhere; color:#403727; max-width:100%}
 .intention[data-size="medium"] {font-size:4.35cqw}
 .intention[data-size="small"] {font-size:3.5cqw; line-height:1.19}
+.year-text,.year-link {pointer-events:auto; border-radius:6px}
+.year-text {display:inline; font:inherit; max-width:100%; text-wrap:balance; overflow-wrap:anywhere}
+.year-text svg {display:inline; width:3.5cqw; height:3.5cqw; margin-left:1.45cqw; color:var(--accent); vertical-align:baseline}
+.year-link {color:var(--accent); font-size:clamp(.76rem,3.3cqw,.93rem); padding:5px 2px; margin-top:1.3cqw; min-height:32px; gap:5px}
+.year-text:hover,.year-link:hover {text-decoration:underline; text-underline-offset:4px}
+.year-link + .flourish {display:none}
+.year-editor textarea,.year-editor select {display:block; width:100%; margin-top:8px; font:400 1rem/1.5 'DM Sans',sans-serif; padding:10px 12px; border-radius:10px; border:1px solid #d3ccbd; background:var(--paper); color:var(--ink); resize:vertical}
+.year-editor select {text-overflow:ellipsis}
+.year-editor textarea:focus,.year-editor select:focus {outline:2px solid var(--accent); outline-offset:2px}
+.year-editor .hint {text-align:right}
 .bottom-loop[data-compact="true"] .flourish {display:none}
 .bottom-loop[data-compact="true"] .sand {width:20cqw; margin-bottom:2cqw}
 .bottom-loop[data-compact="true"] {top:75%}
@@ -329,6 +390,19 @@ fieldset {border:0; min-width:0}
   .demo-note {margin-top:20px}
 }
 @media(max-width:620px) {
+  .goal-bar[data-has-all=true] {gap:3px}
+  .goal-bar[data-has-all=true] .switch-goal {padding-right:4px;gap:4px}
+  .all-button {font-size:.88rem; gap:5px; padding:0 7px}
+  .goal-bar[data-has-all=true] .new-goal {padding-inline:10px}
+  .goal-actions {gap:0}
+  .combined-dates {font-size:.78rem}
+  .combined-dates strong {font-size:.94rem}
+  .combined-table {max-height:min(63svh,460px); margin-inline:-5px}
+  .row-title {font-size:.92rem}
+  .combined-days button span {width:min(32px,80%)}
+  .overview-caption {font-size:.9rem}
+  .shared-ring .ring-label {font-size:14px}
+  .shared-tip {font-size:.77rem; padding:6px 8px}
   :root {--header:66px}
   .bar {gap:9px; padding-inline:4.6%}
   .brand {gap:7px}
@@ -387,7 +461,12 @@ fieldset {border:0; min-width:0}
   .large-sheet .sheet-content {padding:14px}
   .large-sheet .hourglass {width:100%}
 }
+@media(max-width:420px) {
+  .goal-bar[data-has-all=true] .new-goal {width:40px; padding:0; flex:none}
+  .goal-bar[data-has-all=true] .new-goal span {display:none}
+}
 @media(max-width:385px) {
+  .all-button svg {display:none}
   .bar nav {gap:1px}
   .brand > span {font-size:1.28rem}
   .brand .sun-logo {width:29px; height:29px}
@@ -420,6 +499,7 @@ fieldset {border:0; min-width:0}
 }
 @page {size:A4 portrait; margin:12mm}
 @media print {
+  .year-link,.year-text svg {display:none}
   .calendar-credit {display:none}
   :root {--paper:white; print-color-adjust:exact; -webkit-print-color-adjust:exact}
   body {min-width:0; overflow:visible!important}
@@ -433,6 +513,15 @@ fieldset {border:0; min-width:0}
   .brand b {font-size:66pt; letter-spacing:-.035em; margin-left:0; color:var(--orange)}
   .desk {position:absolute; left:0; bottom:14mm; width:47mm; padding:0; margin:0}
   .legend h2 {font-size:13pt}
+  .print-key {display:block}
+  .print-key > p {font-size:10pt; color:var(--soft)}
+  .key-page {display:block; break-before:page}
+  .key-page .overview-key {columns:2; column-gap:13mm}
+  .key-page .overview-key h2 {column-span:all; margin-bottom:5mm}
+  .key-page .overview-key > div {font-size:11pt}
+  .overview-key > div {display:flex; align-items:center; gap:2mm; margin-top:3mm; font-size:9.5pt; break-inside:avoid}
+  .overview-key > div span:last-child {overflow-wrap:anywhere}
+  .overview-key .goal-dot {width:3.5mm; height:3.5mm}
   .legend-items {display:block; margin-top:6mm}
   .legend-items > div {flex-direction:row; gap:3mm; margin-bottom:2mm; font-size:11pt}
   .legend-items .mini-ring {width:10mm;height:10mm}
