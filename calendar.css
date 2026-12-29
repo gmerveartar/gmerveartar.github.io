@@ -174,6 +174,17 @@ h1[data-long="true"] {font-size:2.55rem}
 .order-list .icon[aria-disabled=true] {opacity:.35; cursor:default; background:transparent; transform:none}
 .order-list .icon:focus-visible {outline-offset:0}
 .order-status {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.goal-grip {flex:none; display:grid; place-items:center; width:38px; height:40px; color:var(--soft); border-radius:9px; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+.goal-grip svg {pointer-events:none; stroke-width:2.2}
+.goal-grip:hover {background:var(--muted); color:var(--ink)}
+.row-info .goal-grip {margin-right:-4px}
+.order-list li:has(.goal-grip) {padding-left:3px}
+.order-list,.combined-table {overflow-anchor:none}
+[data-sorting=true] {cursor:grabbing; user-select:none; -webkit-user-select:none}
+[data-sorting=true] [data-goal-row] {transition:transform .15s ease-out}
+[data-sorting=true] [data-goal-row][data-dragging] {position:relative; z-index:1; transition:none; background:var(--white); border-radius:12px; border-color:transparent; box-shadow:inset 0 0 0 1px var(--line),0 5px 14px #3d2c151c}
+[data-dragging] .goal-grip {cursor:grabbing; color:var(--accent); background:var(--selected)}
+.combined-table[data-sorting=true] .combined-dates {z-index:2}
 .week-card.combined-week {margin-top:21px; padding-block:20px 16px}
 .combined-table {overflow:auto; margin:12px -7px 0; max-height:clamp(310px,46svh,520px); scrollbar-width:thin}
 .combined-dates,.combined-days {display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); align-items:center; text-align:center}
