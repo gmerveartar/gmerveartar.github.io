@@ -99,7 +99,7 @@ h3 {font-weight: 550; letter-spacing: -.02em; line-height: 1.28}
 .brand,.bar nav,.goal-bar,.goal-heading,.facts,.facts span,.week-head,.week-text,.week-nav,.check-row,.weekly-total,.legend-items,.poster-tools,.sheet-top,.form-buttons,.target-options,.account-details h3 {display: flex; align-items: center}
 .brand {gap:12px; user-select:none}
 .brand > span {font-family: var(--cond); font-style:italic; font-size: 2rem; font-weight:700; letter-spacing:-.018em; line-height: 1.05; white-space:nowrap}
-.brand b {font-weight:700; color:var(--orange); margin-left:3px}
+.brand b {font-weight:700; color:#df812f; margin-left:3px}
 .bar nav {gap: 20px; font-size:.94rem}
 .bar nav button {font-weight: 550}
 .help,.language {border-radius:9px; min-height:40px; padding:0 8px}
@@ -115,6 +115,9 @@ h3 {font-weight: 550; letter-spacing: -.02em; line-height: 1.28}
 .goal-pop {left:0; width:min(310px,84vw)}
 .goal-list {max-height: 290px; overflow:auto; padding-bottom:5px; border-bottom:1px solid var(--rule); margin-bottom:5px}
 .goal-list span,.account-details h3,.map-sub,.confirm {overflow-wrap:anywhere}
+.goal-list button:has(.goal-dot) {gap:10px; justify-content:flex-start}
+.goal-dot {width:14px; height:14px; flex:none; border-radius:50%; box-shadow:inset 0 0 0 1px #33251530}
+.goal-list button > svg {flex:none; margin-left:auto}
 .goal-pop > button {justify-content:flex-start; gap:8px; color:var(--accent)}
 .goal-pop > p {padding:8px 12px 9px; color:var(--soft); font-size:.87rem}
 
@@ -147,12 +150,12 @@ h1[data-long="true"] {font-size:2.55rem}
 .day-name {color:var(--soft); font-weight:500; line-height:1.2; font-size:.875rem}
 .day.today .day-name {color:var(--accent); font-weight:750}
 .day-disk {font-size:1rem; border: 1px solid #e2dccf; width:min(90%,46px); aspect-ratio:1; position:relative; background-color:var(--paper); display:grid; place-items:center; border-radius:50%; font-weight:550; transition:all var(--ease)}
-.day.today .day-disk {border:1.75px solid var(--orange); color:var(--accent); font-weight:700; background:#fff4e2}
-.day.done .day-disk {background-color:#f4ab55; color:#35240e; border-color:#ef9d41}
+.day.today .day-disk {border:1.75px solid var(--orange); color:var(--accent); font-weight:700; background:var(--selected)}
+.day.done .day-disk {background-color:var(--goal-fill,#f4ab55); color:var(--ink); border-color:var(--goal-stroke,#ef9d41)}
 .day.done svg {stroke-width:2.45}
 .day:disabled:not(.done) .day-disk {background:transparent; border-color:#eee9df; color:var(--soft)}
-.day:not(:disabled):hover .day-disk {background-color:#f7e6d0; border-color:var(--orange); transform:translateY(-2px)}
-.day.done:not(:disabled):hover .day-disk {background-color:#eb9840}
+.day:not(:disabled):hover .day-disk {background-color:var(--goal-halo,#f7e6d0); border-color:var(--orange); transform:translateY(-2px)}
+.day.done:not(:disabled):hover .day-disk {background-color:var(--goal-button,#eb9840)}
 .check-row {gap:15px; margin-top:24px; padding-top:22px; border-top:1px solid var(--rule)}
 .weekly-total {gap:8px; white-space:nowrap; margin-left:-4px}
 .mini-ring {display:block; overflow:visible}
@@ -160,8 +163,8 @@ h1[data-long="true"] {font-size:2.55rem}
 .goal-count strong {color:var(--ink); font-weight:700; font-size:1.08rem}
 .goal-count strong span {font-weight:600}
 .check-in {min-height:50px; min-width: 55%; padding:10px 16px; font-size:1rem}
-.primary.check-in {background:#e88b36; color:#291b0c; font-weight:700}
-.primary.check-in:hover:not(:disabled) {background:#f2a34c}
+.primary.check-in {background:var(--goal-button,#e88b36); color:#291b0c; font-weight:700}
+.primary.check-in:hover:not(:disabled) {background:var(--goal-fill,#f2a34c)}
 .primary.check-in.marked {background:var(--muted); color:var(--ink); font-weight:600}
 .primary.check-in.marked:hover:not(:disabled) {background:#eae1d0}
 .season-label,.week-hint,.celebration {font-size:.91rem; font-weight:500; color:var(--soft); text-wrap:balance}
@@ -186,7 +189,7 @@ h1[data-long="true"] {font-size:2.55rem}
 .ring-label {font-family: 'DM Sans',sans-serif; font-size:14px; font-weight:600; fill:#756b57; font-variant-numeric:tabular-nums; letter-spacing:-.025em}
 .month {font-family: var(--cond); font-style:italic; font-weight:700; font-size:17px; letter-spacing:.045em; fill:#665b48}
 .full .ring-label,.is-picked .ring-label,.is-hovered .ring-label {fill:var(--ink); font-weight:750}
-.selected-halo {fill:#ffe4c0; stroke:#db7e29; stroke-width:1.35}
+.selected-halo {fill:var(--goal-halo,#ffe4c0); stroke:var(--goal-stroke,#db7e29); stroke-width:1.35}
 .is-hovered .ring circle:not(.draw-arc) {stroke:var(--accent)}
 .week-node .ring {transition: transform var(--ease)}
 .is-hovered .ring {transform:scale(1.11)}
@@ -196,7 +199,7 @@ h1[data-long="true"] {font-size:2.55rem}
 .week-tip.below {transform:translate(-50%,28px)}
 .top-loop,.bottom-loop {position:absolute; left: 50%; transform:translate(-50%,-50%); text-align:center; display:flex; flex-direction:column; align-items:center; pointer-events:none; width:45%; color:var(--ink)}
 .top-loop {top:25.5%}
-.dawn {width: 31cqw; color:#82532d}
+.dawn {width: 31cqw; color:var(--goal-stroke,#82532d)}
 .poster-year {font-family:'Anton',sans-serif; font-size:16.7cqw; line-height:1.1; transform:skew(-9deg) scaleX(.89); margin: .6cqw 0 2.2cqw; color:var(--orange); letter-spacing:-.02em; padding-right:.6cqw}
 .week-stat {font-size: 3.25cqw; color:var(--soft); font-weight:500}
 .week-stat strong {color:var(--ink); font-weight:700}
@@ -208,7 +211,7 @@ h1[data-long="true"] {font-size:2.55rem}
 .bottom-loop[data-compact="true"] .flourish {display:none}
 .bottom-loop[data-compact="true"] .sand {width:20cqw; margin-bottom:2cqw}
 .bottom-loop[data-compact="true"] {top:75%}
-.flourish {margin-top:3.3cqw; color:#c17128; width:17cqw}
+.flourish {margin-top:3.3cqw; color:var(--goal-stroke,#c17128); width:17cqw}
 .print-goal,.print-credits {display:none}
 .sheet {padding:0; width:min(506px,calc(100% - 28px)); border:none; border-radius:22px; background:var(--white); color:var(--ink); max-height:90svh; box-shadow:0 24px 90px #372c1838; overflow:auto}
 .sheet::backdrop {background:rgb(46 38 23 / 35%)}
@@ -218,10 +221,10 @@ h1[data-long="true"] {font-size:2.55rem}
 .sheet-top h2 {font-size:1.85rem}
 .sheet p {line-height:1.54; color:var(--soft)}
 .sheet .confirm {color:var(--ink); font-weight:650; margin-bottom:9px}
-.sheet form {display:flex; flex-direction:column; gap:23px}
+.sheet form {display:flex; flex-direction:column; gap:19px; accent-color:var(--accent)}
 .sheet label, .sheet legend {font-size:.99rem; font-weight:650; display:block}
 .sheet .hint {display:block; margin-top:4px; font-size:.9rem; font-weight:400; color:var(--soft)}
-.sheet input:not([type=radio]) {display:block; width:100%; min-height:49px; padding:10px 13px; border:1px solid #d3ccbd; border-radius:9px; background:var(--paper); margin-top:9px; font-weight:450; font-size:1rem}
+.sheet input:not([type]) {display:block; width:100%; min-height:49px; padding:10px 13px; border:1px solid #d3ccbd; border-radius:9px; background:var(--paper); margin-top:9px; font-weight:450; font-size:1rem}
 .sheet input::placeholder {color:#777064}
 .sheet input:not([type=radio]):focus {outline-offset:1px; outline-width:2px}
 fieldset {border:0; min-width:0}
@@ -229,6 +232,17 @@ fieldset {border:0; min-width:0}
 .target-options label {display:flex; align-items:center; gap:8px; cursor:pointer; border:1px solid var(--rule); padding:12px; border-radius:10px; flex:1; font-weight:500; font-size:.94rem}
 .target-options input {height:17px; width:17px; flex:none}
 .target-options label:has(:checked) {background:var(--selected); border-color:var(--orange)}
+.goal-color {position:relative}
+.color-name {position:absolute; right:0; top:-1.55em; font-size:.89rem; font-weight:550; color:var(--soft)}
+.color-choices {display:grid; grid-template-columns:repeat(8, minmax(0,1fr)); gap:2px; margin:5px -5px 0}
+.sheet .color-choice {position:relative; cursor:pointer; display:grid; place-items:center; min-height:44px}
+.color-choice input {position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; cursor:pointer; opacity:0}
+.swatch {display:grid; place-items:center; width:min(32px,78%); aspect-ratio:1; border-radius:50%; box-shadow:inset 0 0 0 1px #251b1421; pointer-events:none}
+.custom-choice .swatch[data-custom=false] {background:radial-gradient(closest-side,var(--white) 75%,transparent 80%),conic-gradient(#df812f,#dca516,#629644,#138e85,#397cd3,#8860c5,#d44f71,#df812f)}
+.color-choice input:checked + .swatch,.swatch[data-custom=true] {outline:2px solid var(--ink); outline-offset:2px}
+.color-choice:hover .swatch {box-shadow:inset 0 0 0 1px #251b1466}
+.color-choice:has(:focus-visible) {outline:2px dashed var(--accent); outline-offset:-1px; border-radius:9px}
+.color-choice input:focus-visible + .swatch {outline-offset:1px}
 .form-buttons {gap:10px; margin-top:5px; justify-content:flex-end}
 .sheet p + .form-buttons {margin-top:23px}
 .destructive {margin-right:auto; color:#933522}
@@ -366,6 +380,7 @@ fieldset {border:0; min-width:0}
   .sheet-content {padding:22px}
   .sheet-top h2 {font-size:1.55rem}
   .sheet-top {margin-bottom:18px}
+  .sheet form {gap:16px}
   .target-options {gap:6px}
   .target-options label {font-size:.88rem; padding-inline:9px}
   .form-buttons .primary,.form-buttons .secondary {padding:9px 13px; font-size:.91rem}
@@ -415,7 +430,7 @@ fieldset {border:0; min-width:0}
   .brand {display:block; width:48mm}
   .brand .sun-logo {display:none}
   .brand span {display:flex; flex-direction:column-reverse; white-space:normal; font-size:34pt; line-height:.97}
-  .brand b {font-size:66pt; letter-spacing:-.035em; margin-left:0}
+  .brand b {font-size:66pt; letter-spacing:-.035em; margin-left:0; color:var(--orange)}
   .desk {position:absolute; left:0; bottom:14mm; width:47mm; padding:0; margin:0}
   .legend h2 {font-size:13pt}
   .legend-items {display:block; margin-top:6mm}
