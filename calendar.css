@@ -160,6 +160,20 @@ h1[data-long="true"] {font-size:2.55rem}
 .overview-caption {color:var(--soft); margin-top:10px; font-size:.95rem; max-width:45ch; text-wrap:pretty}
 .workspace[data-combined=true] .goal-heading {margin-top:16px}
 .workspace[data-combined=true] h1 {font-size:clamp(2.55rem,4vw,3.25rem)}
+.order-toggle {margin-left:auto; flex:none; min-height:44px; padding:0 10px; gap:6px; border-radius:9px; color:var(--accent); font-size:.95rem}
+.order-toggle:hover {background:var(--muted)}
+.order-toggle[data-ordering=true] {background:var(--selected); color:var(--accent-dark)}
+.week-card.order-card {margin-top:21px; padding:7px}
+.order-list {list-style:none; padding:0; margin:0; max-height:clamp(310px,55svh,540px); overflow:auto; scrollbar-width:thin}
+.order-list li {display:flex; align-items:center; gap:6px; padding:7px 6px 7px 14px; border-radius:12px}
+.order-list li + li {border-top:1px solid var(--rule); border-radius:0}
+.order-list li[data-moved=true] {background:var(--selected); border-radius:12px; border-color:transparent}
+.order-list li[data-moved=true] + li {border-color:transparent}
+.order-name {margin-left:5px; margin-right:auto; overflow-wrap:anywhere; font-weight:650; font-size:.98rem}
+.order-list .icon {width:44px; height:44px; border:1px solid var(--rule); background:var(--white); color:var(--ink); scroll-margin-block:8px}
+.order-list .icon[aria-disabled=true] {opacity:.35; cursor:default; background:transparent; transform:none}
+.order-list .icon:focus-visible {outline-offset:0}
+.order-status {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
 .week-card.combined-week {margin-top:21px; padding-block:20px 16px}
 .combined-table {overflow:auto; margin:12px -7px 0; max-height:clamp(310px,46svh,520px); scrollbar-width:thin}
 .combined-dates,.combined-days {display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); align-items:center; text-align:center}
@@ -390,6 +404,10 @@ fieldset {border:0; min-width:0}
   .demo-note {margin-top:20px}
 }
 @media(max-width:620px) {
+  .workspace[data-combined=true] h1:has(+ .order-toggle) {font-size:min(2.55rem,10.4vw)}
+  .order-toggle {font-size:.88rem; padding:0 7px; gap:4px}
+  .order-list li {padding-inline:8px 4px; gap:4px}
+  .order-name {font-size:.92rem}
   .goal-bar[data-has-all=true] {gap:3px}
   .goal-bar[data-has-all=true] .switch-goal {padding-right:4px;gap:4px}
   .all-button {font-size:.88rem; gap:5px; padding:0 7px}
@@ -484,6 +502,12 @@ fieldset {border:0; min-width:0}
   .form-buttons {gap:6px}
   .form-buttons button {flex-shrink:1}
   .sheet-content {padding:18px}
+}
+@media screen and (max-width:340px) {
+  .bar {padding-inline:3%; gap:4px}
+  .brand {gap:4px}
+  .brand > span {font-size:1.1rem}
+  .brand .sun-logo {width:24px; height:24px}
 }
 @media screen and (max-width:850px) {
   .desk {display:contents}
